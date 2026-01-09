@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Digital Clock</title>
+    <style>
+        body {
+            background: black;
+            color: lime;
+            font-family: Arial;
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        #clock {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="clock">00:00:00</div>
+
+    <button onclick="startClock()">Start</button>
+    <button onclick="stopClock()">Stop</button>
+    <button onclick="restartClock()">Restart</button>
+
+    <script>
+        let h = 0;
+        let m = 0;
+        let s = 0;
+        let timer = null;
+
+        function updateClock() {
+            s++;
+
+            if (s == 60) {
+                s = 0;
+                m++;
+            }
+            if (m == 60) {
+                m = 0;
+                h++;
+            }
+            if (h == 24) {
+                h = 0;
+            }
+
+            let hh = h < 10 ? "0" + h : h;
+            let mm = m < 10 ? "0" + m : m;
+            let ss = s < 10 ? "0" + s : s;
+
+            document.getElementById("clock").innerHTML =
+                hh + ":" + mm + ":" + ss;
+        }
+
+        function startClock() {
+            if (timer == null) {
+                timer = setInterval(updateClock, 1000);
+            }
+        }
+
+        function stopClock() {
+            if (timer != null) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function restartClock() {
+            stopClock();      // stop current timer
+            h = 0;
+            m = 0;
+            s = 0;
+            document.getElementById("clock").innerHTML = "00:00:00";
+            startClock();     // start again
+        }
+    </script>
+
+</body>
+
+</html>
